@@ -21,9 +21,9 @@ FIELDS = [
     "category",
     "chains",
     "tvl",
+    "change_1h",
     "change_1d",
     "change_7d",
-    "change_1m",
     "mcap",
 ]
 
@@ -65,9 +65,9 @@ def clean(protocols):
                 "category": protocol.get("category") or "",
                 "chains": ",".join(protocol.get("chains") or []),
                 "tvl": round(tvl, 2),
+                "change_1h": to_float(protocol.get("change_1h")),
                 "change_1d": to_float(protocol.get("change_1d")),
                 "change_7d": to_float(protocol.get("change_7d")),
-                "change_1m": to_float(protocol.get("change_1m")),
                 "mcap": to_float(protocol.get("mcap")),
             }
         )

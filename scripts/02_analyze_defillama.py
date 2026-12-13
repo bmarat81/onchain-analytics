@@ -5,6 +5,7 @@ Run:  python scripts/02_analyze_defillama.py
 """
 
 import csv
+import statistics
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -29,33 +30,48 @@ def to_float(value):
         return None
 
 
+def summarize(values):
+    """Median / best / worst for a list of changes, skipping missing ones."""
+    clean = [value for value in values if value is not None]
+    if not clean:
+        return None
+    return {
+        "median": statistics.median(clean),
+        "best": max(clean),
+        "worst": min(clean),
+    }
+
+
 def main():
     rows = load_rows()
     if not rows:
         raise SystemExit("The CSV is empty.")
 
     tvls = [to_float(row["tvl"]) or 0 for row in rows]
-    changes_7d = [to_float(row["change_7d"]) for row in rows]
-    changes_1m = [to_float(row["change_1m"]) for row in rows]
-    changes_7d_clean = [value for value in changes_7d if value is not None]
-    changes_1m_clean = [value for value in changes_1m if value is not None]
-
     total = sum(tvls)
-    up_7d = sum(1 for value in changes_7d_clean if value > 0)
-    down_7d = sum(1 for value in changes_7d_clean if value < 0)
+
+    hour = summarize([to_float(row["change_1h"]) for row in rows])
+    day = summarize([to_float(row["change_1d"]) for row in rows])
+    week = summarize([to_float(row["change_7d"]) for row in rows])
 
     print(f"Protocols analysed: {len(rows)}")
     print(f"Total TVL (top {len(rows)}): ${total:,.0f}")
     print(f"Leader: {rows[0]['name']} — ${tvls[0]:,.0f}")
     print(f"Top 3 share: {sum(tvls[:3]) / total * 100:.1f}% of the top-{len(rows)} TVL")
     print()
-    print(f"7-day change: {up_7d} up / {down_7d} down")
-    if changes_7d_clean:
-        print(f"  median:  {sorted(changes_7d_clean)[len(changes_7d_clean) // 2]:+.2f}%")
-        print(f"  best:    {max(changes_7d_clean):+.2f}%")
-        print(f"  worst:   {min(changes_7d_clean):+.2f}%")
-    if changes_1m_clean:
-        print(f"30-day change median: {sorted(changes_1m_clean)[len(changes_1m_clean) // 2]:+.2f}%")
+
+    if hour:
+        print(f"1-hour change:  median {hour['median']:+.2f}%")
+    if day:
+        up_1d = sum(1 for row in rows if (to_float(row["change_1d"]) or 0) > 0)
+        down_1d = sum(1 for row in rows if (to_float(row["change_1d"]) or 0) < 0)
+        print(f"1-day change:   median {day['median']:+.2f}%  ({up_1d} up / {down_1d} down)")
+    if week:
+        up_7d = sum(1 for row in rows if (to_float(row["change_7d"]) or 0) > 0)
+        down_7d = sum(1 for row in rows if (to_float(row["change_7d"]) or 0) < 0)
+        print(f"7-day change:   median {week['median']:+.2f}%  ({up_7d} up / {down_7d} down)")
+        print(f"  best:  {week['best']:+.2f}%")
+        print(f"  worst: {week['worst']:+.2f}%")
 
     print("\nBy category:")
     by_category = {}
