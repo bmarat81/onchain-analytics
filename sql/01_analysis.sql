@@ -2,7 +2,7 @@
 -- computed in SQL over the top-20 protocols.
 --
 -- Load the data first:  python scripts/03_load_sqlite.py
--- Then run this file with:  sqlite3 data/defillama.sqlite < sql/02_analysis.sql
+-- Then run this file with:  sqlite3 data/defillama.sqlite < sql/01_analysis.sql
 -- (or paste a query into any SQLite client / DBeaver / DataLens)
 
 
