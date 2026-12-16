@@ -9,6 +9,7 @@ The project answers one question with two implementations. The numbers must be i
 
 ```bash
 cd projects/01_defillama_tvl
+pip install -r requirements.txt
 python scripts/01_fetch_defillama.py
 python scripts/03_load_sqlite.py
 sqlite3 data/defillama.sqlite < sql/01_analysis.sql
@@ -30,7 +31,7 @@ Any SQLite client works: DBeaver, DataGrip, DB Browser, or the browser-based sql
 |---|---|---|
 | Top-20 TVL | $250,200,602,736 | $250,200,602,736 |
 | Share of tracked market | 67.1% | 67.1% |
-| Top-3 share | 54.6% of the top-20 total | 36.6% of the whole market |
+| Top-3 share of the whole market | 36.6% | 36.6% |
 | CEX share of the top 20 | 66.0% | 66.0% |
 | 7-day up / down | 17 / 3 | 17 / 3 |
 | Median 7-day change | +3.46% | +3.46% |

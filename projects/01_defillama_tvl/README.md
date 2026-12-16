@@ -15,19 +15,30 @@
 - `scripts/03_load_sqlite.py` — load the same CSV into SQLite for the SQL edition
 - `sql/01_analysis.sql` — the same metrics computed in SQL (9 queries)
 - `sql/README.md` — SQL techniques used and a cross-check table against the Python edition
+- `requirements.txt` — dependencies for this project (also kept at the repo root)
 - `data/` — CSV and SQLite output (gitignored, it regenerates in seconds)
 - `output/` — charts and findings
 
 ## How to run
 
+Everything below runs **from this folder**:
+
 ```bash
+cd projects/01_defillama_tvl
+
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-cd projects/01_defillama_tvl
 python scripts/01_fetch_defillama.py
 python scripts/02_analyze_defillama.py
+```
+
+For the SQL edition, add:
+
+```bash
+python scripts/03_load_sqlite.py
+sqlite3 data/defillama.sqlite < sql/01_analysis.sql
 ```
 
 ## Method
