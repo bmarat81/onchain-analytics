@@ -3,14 +3,15 @@
 The project answers one question with two implementations. The numbers must be identical; that is the point.
 
 - `scripts/03_load_sqlite.py` — loads the cleaned CSV into SQLite (`data/defillama.sqlite`), one table `protocols`.
-- `sql/02_analysis.sql` — nine queries covering concentration, category split, direction, medians, movers and chain counts.
+- `sql/01_analysis.sql` — nine queries covering concentration, category split, direction, medians, movers and chain counts.
 
 ## Run
 
 ```bash
+cd projects/01_defillama_tvl
 python scripts/01_fetch_defillama.py
 python scripts/03_load_sqlite.py
-sqlite3 data/defillama.sqlite < sql/02_analysis.sql
+sqlite3 data/defillama.sqlite < sql/01_analysis.sql
 ```
 
 Any SQLite client works: DBeaver, DataGrip, DB Browser, or the browser-based sqliteviewer.
@@ -25,7 +26,7 @@ Any SQLite client works: DBeaver, DataGrip, DB Browser, or the browser-based sql
 
 ## Cross-check against the Python edition
 
-| Metric | Python (`02_analyze_defillama.py`) | SQL (`sql/02_analysis.sql`) |
+| Metric | Python (`02_analyze_defillama.py`) | SQL (`sql/01_analysis.sql`) |
 |---|---|---|
 | Top-20 TVL | $250,200,602,736 | $250,200,602,736 |
 | Share of tracked market | 67.1% | 67.1% |

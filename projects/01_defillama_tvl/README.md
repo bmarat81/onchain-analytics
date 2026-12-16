@@ -12,8 +12,11 @@
 
 - `scripts/01_fetch_defillama.py` — download, clean, rank, save
 - `scripts/02_analyze_defillama.py` — load the CSV and produce the summary numbers
-- `data/` — CSV output (gitignored, it regenerates in seconds)
-- `output/` — charts and findings (to be added)
+- `scripts/03_load_sqlite.py` — load the same CSV into SQLite for the SQL edition
+- `sql/01_analysis.sql` — the same metrics computed in SQL (9 queries)
+- `sql/README.md` — SQL techniques used and a cross-check table against the Python edition
+- `data/` — CSV and SQLite output (gitignored, it regenerates in seconds)
+- `output/` — charts and findings
 
 ## How to run
 
@@ -22,6 +25,7 @@ python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
+cd projects/01_defillama_tvl
 python scripts/01_fetch_defillama.py
 python scripts/02_analyze_defillama.py
 ```

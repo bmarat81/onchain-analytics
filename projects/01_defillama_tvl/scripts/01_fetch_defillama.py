@@ -2,7 +2,7 @@
 Project 1, step 1 — download DeFi protocol data from the DefiLlama public API,
 clean it, rank by TVL and save the top 20 to CSV.
 
-Run:  python scripts/01_fetch_defillama.py
+Run:  python scripts/01_fetch_defillama.py   (from the project folder)
 """
 
 import json

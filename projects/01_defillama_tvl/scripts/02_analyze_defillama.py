@@ -1,7 +1,7 @@
 """
 Project 1, step 2 — read the saved CSV and produce the summary numbers.
 
-Run:  python scripts/02_analyze_defillama.py
+Run:  python scripts/02_analyze_defillama.py   (from the project folder)
 """
 
 import csv

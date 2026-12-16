@@ -2,7 +2,7 @@
 Project 1, step 3 — load the cleaned CSV into SQLite so the same metrics can be
 computed with SQL instead of Python.
 
-Run:  python scripts/03_load_sqlite.py
+Run:  python scripts/03_load_sqlite.py   (from the project folder)
 """
 
 import csv

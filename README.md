@@ -34,4 +34,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Each analysis lives in its own folder with a notebook or script and a short README section describing the question, the data and the result.
+Each analysis lives in its own folder under `projects/` with the question, the data, the code and the result:
+
+```
+projects/01_defillama_tvl/
+├── README.md          # the question, the method, the findings
+├── scripts/           # fetch, analyse, load into SQLite
+├── sql/               # the same metrics in SQL
+└── output/            # charts
+```
